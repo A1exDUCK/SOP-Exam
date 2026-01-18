@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "grpc.demo";
+
+service AnalyticsService {
+  rpc CalculateGameRating (GameRatingRequest) returns (GameRatingResponse) {}
+}
+
+message GameRatingRequest {
+  int64 game_id = 1;
+  string category = 2;
+}
+
+message GameRatingResponse {
+  int64 game_id = 1;
+  double rating_score = 2;
+  string verdict = 3;
+}

@@ -1,0 +1,54 @@
+type Publisher {
+    id: ID!
+    name: String
+}
+
+type Game {
+    id: ID!
+    title: String
+    sku: String
+    createdAt: String
+    publisher: Publisher
+}
+
+type GamePage {
+    content: [Game]
+    pageNumber: Int
+    pageSize: Int
+    totalElements: Int
+    totalPages: Int
+    last: Boolean
+}
+
+type Query {
+    publishers: [Publisher]
+    publisherById(id: ID!): Publisher
+
+    games(publisherId: ID, page: Int = 0, size: Int = 10): GamePage
+    gameById(id: ID!): Game
+}
+
+input PublisherInput {
+    name: String!
+}
+
+input GameInput {
+    title: String!
+    sku: String!
+    publisherId: ID!
+}
+
+input UpdateGameInput {
+    title: String!
+    sku: String!
+}
+
+type Mutation {
+    createPublisher(input: PublisherInput!): Publisher
+    updatePublisher(id: ID!, input: PublisherInput!): Publisher
+    deletePublisher(id: ID!): ID
+
+    createGame(input: GameInput!): Game
+    updateGame(id: ID!, input: UpdateGameInput!): Game
+    deleteGame(id: ID!): ID
+}

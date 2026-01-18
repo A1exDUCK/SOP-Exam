@@ -1,0 +1,88 @@
+@baseUrl = http://localhost:8080
+
+GET {{baseUrl}}/api
+
+### Получить всех издателей
+GET {{baseUrl}}/api/publishers
+
+### Получить издателя по ID
+GET {{baseUrl}}/api/publishers/1
+
+### Создать нового издателя
+POST {{baseUrl}}/api/publishers
+Content-Type: application/json
+
+{
+  "name": "Nintendo"
+}
+
+### Обновить издателя
+PUT {{baseUrl}}/api/publishers/1
+Content-Type: application/json
+
+{
+  "name": "Electronic Arts Inc."
+}
+
+### Удалить издателя
+DELETE {{baseUrl}}/api/publishers/1
+
+### Получить все игры
+GET {{baseUrl}}/api/games
+
+### Получить все игры с пагинацией
+GET {{baseUrl}}/api/games?page=0&size=10
+
+### Получить игры по фильтру издателя
+GET {{baseUrl}}/api/games?publisherId=1&page=0&size=10
+
+### Получить игру по ID
+GET {{baseUrl}}/api/games/1
+
+### Создать новую игру
+POST {{baseUrl}}/api/games
+Content-Type: application/json
+
+{
+  "title": "The Legend of Zelda: Breath of the Wild",
+  "sku": "SKU-ZELDA-007",
+  "publisherId": 1
+}
+
+### Обновить игру
+PUT {{baseUrl}}/api/games/1
+Content-Type: application/json
+
+{
+  "title": "FIFA 24 - Updated Edition",
+  "sku": "SKU-FIFA24-001-U"
+}
+
+### Удалить игру
+DELETE {{baseUrl}}/api/games/1
+
+### Оценить игру (генерирует рейтинг от 1.0 до 10.0)
+POST {{baseUrl}}/api/games/1/rate
+
+### Оценить игру с ID 2
+POST {{baseUrl}}/api/games/2/rate
+
+### ============================================
+### NOTIFICATION SERVICE (WebSocket)
+### ============================================
+@notificationUrl = http://localhost:8083
+
+### Получить статистику подключений
+GET {{notificationUrl}}/api/notifications/stats
+
+### Отправить broadcast сообщение всем подключенным клиентам
+POST {{notificationUrl}}/api/notifications/broadcast
+Content-Type: application/json
+
+"Новое уведомление: Игра FIFA 24 получила рейтинг 8.5!"
+
+### Отправить другое сообщение
+POST {{notificationUrl}}/api/notifications/broadcast
+Content-Type: application/json
+
+"Тестовое сообщение для WebSocket клиентов"
